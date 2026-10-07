@@ -6,7 +6,6 @@ import {
   BookOpen,
   BookCopy,
   GraduationCap,
-  Plus,
   Menu,
   BookmarkPlus
 } from 'lucide-react';
@@ -33,87 +32,97 @@ export default function BottomNav({ onOpenBorrowModal, onOpenMobileMenu }) {
   return (
     <nav
       aria-label="Navigasi Bawah Mobile"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.07)] px-2 py-1 safe-area-pb"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] select-none"
     >
-      <div className="flex items-center justify-around max-w-lg mx-auto">
-        {/* Item 1 */}
+      <div className="grid grid-cols-5 w-full max-w-md mx-auto h-16 items-center px-1">
+        {/* Kolom 1: Beranda */}
         {(() => {
           const item = items[0];
           const Icon = item.icon;
           const isActive = pathname === item.href;
           return (
             <Link
-              key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center h-full w-full py-1 transition-all active:scale-95 ${
                 isActive ? 'text-red-600 font-bold' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
-              <span className="text-[10px] mt-0.5 tracking-tight">{item.label}</span>
+              <div className="h-6 flex items-center justify-center">
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
+              </div>
+              <span className="text-[10px] leading-tight mt-0.5 text-center truncate">{item.label}</span>
             </Link>
           );
         })()}
 
-        {/* Item 2 */}
+        {/* Kolom 2: Sirkulasi / Pinjaman */}
         {(() => {
           const item = items[1];
           const Icon = item.icon;
           const isActive = pathname === item.href;
           return (
             <Link
-              key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center h-full w-full py-1 transition-all active:scale-95 ${
                 isActive ? 'text-red-600 font-bold' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
-              <span className="text-[10px] mt-0.5 tracking-tight">{item.label}</span>
+              <div className="h-6 flex items-center justify-center">
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
+              </div>
+              <span className="text-[10px] leading-tight mt-0.5 text-center truncate">{item.label}</span>
             </Link>
           );
         })()}
 
-        {/* Central Action Button: Pinjam Baru */}
-        <div className="flex flex-col items-center justify-center px-1">
+        {/* Kolom 3: Tombol Tengah Melayang (Pinjam Baru) - Tepat di Pusat Simetris */}
+        <div className="flex flex-col items-center justify-center h-full w-full py-1 relative">
           <button
+            type="button"
             onClick={onOpenBorrowModal}
-            className="w-12 h-12 -mt-4 rounded-full bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-red-500/35 hover:scale-105 active:scale-95 transition-all"
+            className="w-12 h-12 -mt-6 rounded-full bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-red-500/35 border-4 border-white active:scale-95 hover:scale-105 transition-all"
             aria-label="Pinjam Buku Baru"
             title="Pinjam Buku Baru"
           >
             <BookmarkPlus className="w-5 h-5" />
           </button>
-          <span className="text-[10px] mt-0.5 font-bold text-red-600">Pinjam</span>
+          <span className="text-[10px] leading-tight font-bold text-red-600 mt-0.5 text-center">
+            Pinjam
+          </span>
         </div>
 
-        {/* Item 3 */}
+        {/* Kolom 4: Buku */}
         {(() => {
           const item = items[2];
           const Icon = item.icon;
           const isActive = pathname === item.href;
           return (
             <Link
-              key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center h-full w-full py-1 transition-all active:scale-95 ${
                 isActive ? 'text-red-600 font-bold' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
-              <span className="text-[10px] mt-0.5 tracking-tight">{item.label}</span>
+              <div className="h-6 flex items-center justify-center">
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.75]'}`} />
+              </div>
+              <span className="text-[10px] leading-tight mt-0.5 text-center truncate">{item.label}</span>
             </Link>
           );
         })()}
 
-        {/* Menu / Drawer Button */}
+        {/* Kolom 5: Menu */}
         <button
+          type="button"
           onClick={onOpenMobileMenu}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-500 hover:text-slate-800 transition-all"
-          aria-label="Buka Menu Lainnya"
+          className="flex flex-col items-center justify-center h-full w-full py-1 text-slate-500 hover:text-slate-800 transition-all active:scale-95"
+          aria-label="Buka Menu Navigasi"
+          title="Menu"
         >
-          <Menu className="w-5 h-5 stroke-[1.75]" />
-          <span className="text-[10px] mt-0.5 tracking-tight">Menu</span>
+          <div className="h-6 flex items-center justify-center">
+            <Menu className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <span className="text-[10px] leading-tight mt-0.5 text-center truncate">Menu</span>
         </button>
       </div>
     </nav>
