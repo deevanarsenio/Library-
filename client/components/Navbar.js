@@ -13,12 +13,13 @@ import {
   GraduationCap,
   RefreshCw,
   LogOut,
+  Menu,
 } from 'lucide-react';
 import api from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { showToast } from './Toast';
 
-export default function Navbar({ onOpenBorrowModal }) {
+export default function Navbar({ onOpenBorrowModal, onToggleMobileMenu }) {
   const pathname = usePathname();
   const { role, isGuru, isMurid, currentStudent, openRoleModal, logout } = useAuth();
   const [time, setTime] = useState('');
@@ -99,22 +100,34 @@ export default function Navbar({ onOpenBorrowModal }) {
   const totalAlerts = alerts.overdue.length + alerts.dueSoon.length;
 
   return (
-    <header className="h-20 bg-white/95 backdrop-blur-xl border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-      {/* Title / Breadcrumb */}
-      <div>
-        <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          {getPageTitle()}
-        </h2>
-        <p className="text-xs text-slate-500">
-          {isMurid
-            ? 'Portal Khusus Peminjaman Buku & Monitoring Status Siswa'
-            : 'Guangming Library Multi-Module Library & Store Automation (Full Access)'}
-        </p>
+    <header className="h-16 sm:h-20 bg-white/95 backdrop-blur-xl border-b border-slate-200 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+      {/* Title / Breadcrumb with Mobile Menu Toggle */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 mr-2">
+        {/* Hamburger Menu Toggle on Mobile */}
+        <button
+          onClick={onToggleMobileMenu}
+          className="md:hidden p-2 -ml-1 rounded-xl text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors flex-shrink-0"
+          aria-label="Buka Menu"
+          title="Buka Menu"
+        >
+          <Menu className="w-5 h-5 text-slate-700" />
+        </button>
+
+        <div className="min-w-0">
+          <h2 className="text-sm sm:text-base lg:text-xl font-bold text-slate-900 tracking-tight truncate flex items-center gap-1.5">
+            {getPageTitle()}
+          </h2>
+          <p className="hidden sm:block text-xs text-slate-500 truncate">
+            {isMurid
+              ? 'Portal Khusus Peminjaman Buku & Monitoring Status Siswa'
+              : 'Guangming Library Multi-Module Library & Store Automation (Full Access)'}
+          </p>
+        </div>
       </div>
 
       {/* Center/Right items */}
-      <div className="flex items-center gap-3">
-        {/* Real-time Clock */}
+      <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+        {/* Real-time Clock - Desktop Only */}
         <div className="hidden lg:flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 font-medium">
           <div className="flex items-center gap-1.5 text-amber-600">
             <Calendar className="w-3.5 h-3.5 text-amber-600" />
@@ -130,7 +143,7 @@ export default function Navbar({ onOpenBorrowModal }) {
         {/* Role Switcher Pill */}
         <button
           onClick={openRoleModal}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all hover:scale-102 ${
+          className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all hover:scale-102 ${
             isMurid
               ? 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100 shadow-sm'
               : 'bg-red-50 border-red-200 text-red-700 hover:bg-red-100 shadow-sm'
@@ -139,38 +152,41 @@ export default function Navbar({ onOpenBorrowModal }) {
         >
           {isMurid ? (
             <>
-              <GraduationCap className="w-4 h-4 text-blue-600" />
-              <span>Murid: {currentStudent ? currentStudent.nama : 'Siswa'}</span>
+              <GraduationCap className="w-4 h-4 text-blue-600 flex-shrink-0" />
+              <span className="max-w-[70px] sm:max-w-none truncate">
+                {currentStudent ? currentStudent.nama : 'Murid'}
+              </span>
             </>
           ) : (
             <>
-              <ShieldCheck className="w-4 h-4 text-red-600" />
-              <span>Mode: Guru / Petugas</span>
+              <ShieldCheck className="w-4 h-4 text-red-600 flex-shrink-0" />
+              <span className="hidden sm:inline">Mode: Guru</span>
+              <span className="sm:hidden">Guru</span>
             </>
           )}
-          <RefreshCw className="w-3 h-3 ml-1 opacity-70" />
+          <RefreshCw className="w-3 h-3 opacity-70 flex-shrink-0" />
         </button>
 
         {/* Teacher-only: Due Date Notification Bell */}
         {isGuru && (
           <Link
             href="/pengingat"
-            className="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all duration-200 group"
+            className="relative p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border border-slate-200 transition-all duration-200 group"
             title="Lihat Pengingat Jatuh Tempo"
           >
             <Bell className="w-4 h-4 transition-transform group-hover:rotate-12" />
             {totalAlerts > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white animate-pulse-subtle">
+              <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-600 text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center border-2 border-white animate-pulse-subtle">
                 {totalAlerts}
               </span>
             )}
           </Link>
         )}
 
-        {/* Quick Borrow Action */}
+        {/* Quick Borrow Action - Hidden on smallest phones since BottomNav has prominent button */}
         <button
           onClick={onOpenBorrowModal}
-          className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow-glow-red transition-all flex items-center gap-2"
+          className="hidden sm:flex bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-sm hover:shadow-glow-red transition-all items-center gap-1.5 sm:gap-2"
         >
           <BookMarked className="w-3.5 h-3.5" />
           <span>Pinjam Buku</span>
@@ -179,8 +195,9 @@ export default function Navbar({ onOpenBorrowModal }) {
         {/* Logout Button */}
         <button
           onClick={logout}
-          className="p-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 transition-colors"
+          className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200 hover:border-red-200 transition-colors"
           title="Keluar / Ganti Peran"
+          aria-label="Keluar / Ganti Peran"
         >
           <LogOut className="w-4 h-4" />
         </button>

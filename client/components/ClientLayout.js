@@ -8,9 +8,12 @@ import BorrowModal from './BorrowModal';
 import RoleModal from './RoleModal';
 import RoleSelectionScreen from './RoleSelectionScreen';
 
+import BottomNav from './BottomNav';
+
 function AppShell({ children }) {
   const { isAuthenticated, isLoaded } = useAuth();
   const [isBorrowModalOpen, setIsBorrowModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
   const handleBorrowSuccess = () => {
@@ -39,14 +42,30 @@ function AppShell({ children }) {
   // Sudah login: tampilkan aplikasi normal
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-red-500 selection:text-white">
-      <Sidebar onOpenBorrowModal={() => setIsBorrowModalOpen(true)} />
+      <Sidebar
+        onOpenBorrowModal={() => setIsBorrowModalOpen(true)}
+        isMobileOpen={isMobileMenuOpen}
+        onCloseMobile={() => setIsMobileMenuOpen(false)}
+      />
 
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        <Navbar onOpenBorrowModal={() => setIsBorrowModalOpen(true)} />
-        <main className="flex-1 p-8 max-w-7xl w-full mx-auto space-y-8" key={refreshKey}>
+        <Navbar
+          onOpenBorrowModal={() => setIsBorrowModalOpen(true)}
+          onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
+        />
+        <main
+          className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-5 sm:space-y-8 pb-24 md:pb-8"
+          key={refreshKey}
+        >
           {children}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <BottomNav
+        onOpenBorrowModal={() => setIsBorrowModalOpen(true)}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
 
       <BorrowModal
         isOpen={isBorrowModalOpen}

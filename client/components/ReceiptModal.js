@@ -13,8 +13,8 @@ export default function ReceiptModal({ isOpen, borrowing, item, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200 my-auto">
         {/* Header */}
         <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -30,7 +30,7 @@ export default function ReceiptModal({ isOpen, borrowing, item, onClose }) {
         </div>
 
         {/* Printable Ticket Area */}
-        <div className="p-6 bg-white text-slate-900 font-mono text-xs space-y-4 border border-slate-100 m-4 rounded-xl shadow-inner" ref={receiptRef}>
+        <div className="p-4 sm:p-6 bg-white text-slate-900 font-mono text-xs space-y-4 border border-slate-100 m-3 sm:m-4 rounded-xl shadow-inner overflow-y-auto flex-1" ref={receiptRef}>
           {/* Header receipt */}
           <div className="text-center border-b border-dashed border-slate-300 pb-4">
             <h2 className="font-black text-base tracking-wider text-red-700">SEKOLAH GUANG MING</h2>

@@ -84,18 +84,18 @@ export default function PinjamPage() {
       {/* Header & Quick Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <BookMarked className="w-6 h-6 text-brand-400" />
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <BookMarked className="w-6 h-6 text-red-600" />
             Sirkulasi & Peminjaman Buku
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Kelola transaksi peminjaman, pengembalian, dan perpanjangan masa pinjam buku
           </p>
         </div>
 
         <button
           onClick={() => setIsBorrowOpen(true)}
-          className="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white text-xs font-semibold px-5 py-3 rounded-xl shadow-glow flex items-center gap-2 self-start sm:self-auto transition-all"
+          className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 self-start sm:self-auto transition-all"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Pinjam Buku Baru</span>

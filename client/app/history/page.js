@@ -65,11 +65,11 @@ export default function HistoryPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <History className="w-6 h-6 text-brand-400" />
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <History className="w-6 h-6 text-red-600" />
             History & Riwayat Peminjaman
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Arsip lengkap seluruh transaksi sirkulasi buku dari waktu ke waktu
           </p>
         </div>

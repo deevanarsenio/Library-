@@ -134,39 +134,39 @@ export default function RoleSelectionScreen() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-100/30 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative z-10 w-full max-w-lg px-4">
+      <div className="relative z-10 w-full max-w-lg px-3 sm:px-4 py-4 sm:py-8">
         {/* Logo / Branding */}
-        <div className="text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 shadow-md mb-3">
-            <Library className="w-8 h-8 text-white" />
+        <div className="text-center mb-6 sm:mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
+          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 shadow-md mb-2.5 sm:mb-3">
+            <Library className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">Guangming Library</h1>
-          <p className="text-slate-500 text-sm mt-1">Sistem Manajemen Perpustakaan Sekolah</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Guangming Library</h1>
+          <p className="text-slate-500 text-xs sm:text-sm mt-1">Sistem Manajemen Perpustakaan Sekolah</p>
         </div>
 
         {/* ===== SCREEN: SELECT ===== */}
         {screen === 'select' && (
           <div className="animate-in fade-in zoom-in-95 duration-300">
-            <p className="text-center text-slate-600 text-sm font-medium mb-6">
+            <p className="text-center text-slate-600 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
               Silakan pilih peran Anda untuk melanjutkan
             </p>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {/* Card Guru */}
               <button
                 type="button"
                 onClick={() => setScreen('guru')}
-                className="group relative p-6 rounded-3xl border border-slate-200 bg-white hover:border-red-500 hover:bg-red-50/30 transition-all duration-300 text-left overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md"
+                className="group relative p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white hover:border-red-500 hover:bg-red-50/30 transition-all duration-300 text-left overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md"
               >
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-2xl bg-red-50 group-hover:bg-red-600 flex items-center justify-center mb-4 transition-colors duration-300">
-                    <ShieldCheck className="w-6 h-6 text-red-600 group-hover:text-white transition-colors duration-300" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-red-50 group-hover:bg-red-600 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
+                    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">Guru</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-1">Guru</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                     Petugas &amp; admin perpustakaan
                   </p>
-                  <div className="mt-4 flex items-center gap-1 text-xs text-red-600 font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="mt-3 sm:mt-4 flex items-center gap-1 text-[11px] sm:text-xs text-red-600 font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <span>Masuk</span>
                     <ArrowRight className="w-3 h-3" />
                   </div>
@@ -177,17 +177,17 @@ export default function RoleSelectionScreen() {
               <button
                 type="button"
                 onClick={() => setScreen('murid')}
-                className="group relative p-6 rounded-3xl border border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/30 transition-all duration-300 text-left overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md"
+                className="group relative p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/30 transition-all duration-300 text-left overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md"
               >
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center mb-4 transition-colors duration-300">
-                    <GraduationCap className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors duration-300" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
+                    <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">Murid</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-1">Murid</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                     Portal siswa &amp; peminjaman
                   </p>
-                  <div className="mt-4 flex items-center gap-1 text-xs text-blue-600 font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="mt-3 sm:mt-4 flex items-center gap-1 text-[11px] sm:text-xs text-blue-600 font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <span>Masuk</span>
                     <ArrowRight className="w-3 h-3" />
                   </div>
@@ -212,7 +212,7 @@ export default function RoleSelectionScreen() {
               Kembali ke pilihan peran
             </button>
 
-            <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl">
+            <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-red-600">
                   <ShieldCheck className="w-5 h-5" />
@@ -287,7 +287,7 @@ export default function RoleSelectionScreen() {
               Kembali ke pilihan peran
             </button>
 
-            <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl">
+            <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
                   <GraduationCap className="w-5 h-5" />

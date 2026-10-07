@@ -700,7 +700,7 @@ export default function BorrowModal({ isOpen, onClose, onSuccess, initialBookCod
 
               {/* Loan / Reservation Mode Toggle for Guru, or Info Card for Murid */}
               {isGuru && (
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
                     <p className="text-xs font-bold text-slate-900">Metode Peminjaman</p>
                     <p className="text-[11px] text-slate-500">
