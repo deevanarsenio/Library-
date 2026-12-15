@@ -2,12 +2,20 @@ const getApiBase = () => {
   const envUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!envUrl) return '/api';
   const clean = envUrl.trim().replace(/\/+$/, '');
+  const isLocalTarget = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/api)?$/i.test(clean);
+  if (
+    typeof window !== 'undefined' &&
+    isLocalTarget &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+  ) {
+    return '/api';
+  }
   return clean.endsWith('/api') ? clean : `${clean}/api`;
 };
-const API_BASE = getApiBase();
 
 async function fetcher(endpoint, options = {}) {
-  const url = `${API_BASE}${endpoint}`;
+  const url = `${getApiBase()}${endpoint}`;
   const config = {
     headers: {
       'Content-Type': 'application/json',

@@ -13,7 +13,7 @@
       "kode_unik": "BK-0001",
       "cover_url": "",
       "created_at": "2026-09-28T05:06:22.236664+00:00",
-      "updated_at": "2026-09-28T09:16:01.06+00:00"
+      "updated_at": "2026-12-15T02:57:54.107+00:00"
     }
   ],
   "students": [
@@ -27,8 +27,8 @@
       "alamat": "guang ming xue yuan",
       "kode_unik": "STD-2026-002",
       "created_at": "2026-09-23T03:55:16.229258+00:00",
-      "updated_at": "2026-09-28T05:01:44.1+00:00",
-      "password": "1234"
+      "updated_at": "2026-10-28T03:17:01.128+00:00",
+      "password": "4567"
     },
     {
       "id": 8,
@@ -42,6 +42,19 @@
       "created_at": "2026-09-25T02:44:34.344808+00:00",
       "updated_at": "2026-09-25T02:44:34.031+00:00",
       "password": "pass1234"
+    },
+    {
+      "id": 9,
+      "nama": "alvaro",
+      "kelas": "Kelas XI",
+      "tanggal_lahir": "2010-10-01",
+      "nomor_telp": "12345661231",
+      "email": "alvaro@gmail.com",
+      "alamat": "bci",
+      "kode_unik": "STD-2026-009",
+      "created_at": "2026-12-15T02:39:12.155+00:00",
+      "updated_at": "2026-12-15T02:39:12.155+00:00",
+      "password": "alvaroganteng"
     }
   ],
   "borrowings": [
@@ -122,6 +135,71 @@
       "kode_unik": "PINJAM-202609-0006",
       "created_at": "2026-09-28T09:15:13.741214+00:00",
       "updated_at": "2026-09-28T09:16:01.06+00:00"
+    },
+    {
+      "id": 7,
+      "kode_siswa": "STD-2026-002",
+      "kode_buku": "BK-0001",
+      "tanggal_pinjam": "2026-10-07",
+      "tanggal_jatuh_tempo": "2026-10-14",
+      "tanggal_kembali": "2026-10-07",
+      "status": "DIKEMBALIKAN",
+      "denda": 0,
+      "kode_unik": "PINJAM-202610-0007",
+      "created_at": "2026-10-07T03:25:16.814054+00:00",
+      "updated_at": "2026-10-07T03:26:54.058+00:00"
+    },
+    {
+      "id": 8,
+      "kode_siswa": "STD-2026-008",
+      "kode_buku": "BK-0001",
+      "tanggal_pinjam": "2026-10-04",
+      "tanggal_jatuh_tempo": "2026-10-05",
+      "tanggal_kembali": "2026-10-07",
+      "status": "DIKEMBALIKAN",
+      "denda": 2000,
+      "kode_unik": "PINJAM-202610-0008",
+      "created_at": "2026-10-07T03:26:22.923857+00:00",
+      "updated_at": "2026-10-07T03:26:48.134+00:00"
+    },
+    {
+      "id": 9,
+      "kode_siswa": "STD-2026-002",
+      "kode_buku": "BK-0001",
+      "tanggal_pinjam": "2026-10-07",
+      "tanggal_jatuh_tempo": "2026-10-14",
+      "tanggal_kembali": "2026-10-07",
+      "status": "DIKEMBALIKAN",
+      "denda": 0,
+      "kode_unik": "PINJAM-202610-0009",
+      "created_at": "2026-10-07T03:27:13.772638+00:00",
+      "updated_at": "2026-10-07T03:27:20.621+00:00"
+    },
+    {
+      "id": 10,
+      "kode_siswa": "STD-2026-002",
+      "kode_buku": "BK-0001",
+      "tanggal_pinjam": "2026-10-28",
+      "tanggal_jatuh_tempo": "2026-11-02",
+      "tanggal_kembali": null,
+      "status": "DIBATALKAN",
+      "denda": 0,
+      "kode_unik": "PINJAM-202610-0010",
+      "created_at": "2026-10-28T03:12:50.099603+00:00",
+      "updated_at": "2026-10-28T03:15:18.615+00:00"
+    },
+    {
+      "id": 11,
+      "kode_siswa": "STD-2026-002",
+      "kode_buku": "BK-0001",
+      "tanggal_pinjam": "2026-10-28",
+      "tanggal_jatuh_tempo": "2026-11-04",
+      "tanggal_kembali": "2026-12-15",
+      "status": "DIKEMBALIKAN",
+      "denda": 41000,
+      "kode_unik": "PINJAM-202610-0011",
+      "created_at": "2026-10-28T03:15:29.654788+00:00",
+      "updated_at": "2026-12-15T02:57:54.507+00:00"
     }
   ],
   "logs": [
@@ -472,6 +550,162 @@
       "keterangan": "Guru memverifikasi dan menerima kembali buku \"dao de jing\" dari vania. Tepat waktu tanpa denda.",
       "kode_unik": "LOG-474940",
       "created_at": "2026-09-28T09:15:53.721182+00:00"
+    },
+    {
+      "id": 85,
+      "kode_peminjaman": "PINJAM-202610-0007",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Reservasi / Booking Buku",
+      "tanggal": "2026-10-07",
+      "jam": "03:25:16",
+      "keterangan": "Siswa vania (Kelas XI) mereservasi buku \"dao de jing\" dari kelas. Rencana ambil: 2026-10-07. Stok di-hold (sisa: 4).",
+      "kode_unik": "LOG-239986",
+      "created_at": "2026-10-07T03:25:16.813937+00:00"
+    },
+    {
+      "id": 86,
+      "kode_peminjaman": "PINJAM-202610-0007",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Penyerahan Buku (Serah Terima)",
+      "tanggal": "2026-10-07",
+      "jam": "03:25:29",
+      "keterangan": "Guru menyerahkan fisik buku \"dao de jing\" kepada vania. Status aktif DIPINJAM s/d 2026-10-14.",
+      "kode_unik": "LOG-570447",
+      "created_at": "2026-10-07T03:25:29.132169+00:00"
+    },
+    {
+      "id": 87,
+      "kode_peminjaman": "PINJAM-202610-0008",
+      "nama_siswa": "TestSiswaFix",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Peminjaman Baru",
+      "tanggal": "2026-10-07",
+      "jam": "03:26:22",
+      "keterangan": "Siswa TestSiswaFix (Kelas X) meminjam buku \"dao de jing\". Jatuh tempo: 2026-10-05. Sisa stok: 3.",
+      "kode_unik": "LOG-455493",
+      "created_at": "2026-10-07T03:26:23.153857+00:00"
+    },
+    {
+      "id": 88,
+      "kode_peminjaman": "PINJAM-202610-0008",
+      "nama_siswa": "TestSiswaFix",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Verifikasi Pengembalian Buku",
+      "tanggal": "2026-10-07",
+      "jam": "03:26:48",
+      "keterangan": "Guru memverifikasi dan menerima kembali buku \"dao de jing\" dari TestSiswaFix. Denda keterlambatan: Rp 2.000",
+      "kode_unik": "LOG-879681",
+      "created_at": "2026-10-07T03:26:48.358423+00:00"
+    },
+    {
+      "id": 89,
+      "kode_peminjaman": "PINJAM-202610-0007",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Verifikasi Pengembalian Buku",
+      "tanggal": "2026-10-07",
+      "jam": "03:26:54",
+      "keterangan": "Guru memverifikasi dan menerima kembali buku \"dao de jing\" dari vania. Tepat waktu tanpa denda.",
+      "kode_unik": "LOG-589642",
+      "created_at": "2026-10-07T03:26:54.220847+00:00"
+    },
+    {
+      "id": 90,
+      "kode_peminjaman": "PINJAM-202610-0009",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Peminjaman Baru",
+      "tanggal": "2026-10-07",
+      "jam": "03:27:13",
+      "keterangan": "Siswa vania (Kelas XI) meminjam buku \"dao de jing\". Jatuh tempo: 2026-10-14. Sisa stok: 4.",
+      "kode_unik": "LOG-152516",
+      "created_at": "2026-10-07T03:27:13.756297+00:00"
+    },
+    {
+      "id": 91,
+      "kode_peminjaman": "PINJAM-202610-0009",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Verifikasi Pengembalian Buku",
+      "tanggal": "2026-10-07",
+      "jam": "03:27:20",
+      "keterangan": "Guru memverifikasi dan menerima kembali buku \"dao de jing\" dari vania. Tepat waktu tanpa denda.",
+      "kode_unik": "LOG-691163",
+      "created_at": "2026-10-07T03:27:20.802171+00:00"
+    },
+    {
+      "id": 92,
+      "kode_peminjaman": "PINJAM-202610-0010",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Reservasi / Booking Buku",
+      "tanggal": "2026-10-28",
+      "jam": "03:12:49",
+      "keterangan": "Siswa vania (Kelas XI) mereservasi buku \"dao de jing\" dari kelas. Rencana ambil: 2026-10-30. Stok di-hold (sisa: 4).",
+      "kode_unik": "LOG-676873",
+      "created_at": "2026-10-28T03:12:50.117295+00:00"
+    },
+    {
+      "id": 93,
+      "kode_peminjaman": "PINJAM-202610-0010",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Pembatalan Reservasi",
+      "tanggal": "2026-10-28",
+      "jam": "03:15:18",
+      "keterangan": "Reservasi buku \"dao de jing\" oleh vania dibatalkan. Stok buku dikembalikan (+1). ",
+      "kode_unik": "LOG-368845",
+      "created_at": "2026-10-28T03:15:18.944415+00:00"
+    },
+    {
+      "id": 94,
+      "kode_peminjaman": "PINJAM-202610-0011",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Reservasi / Booking Buku",
+      "tanggal": "2026-10-28",
+      "jam": "03:15:29",
+      "keterangan": "Siswa vania (Kelas XI) mereservasi buku \"dao de jing\" dari kelas. Rencana ambil: 2026-10-28. Stok di-hold (sisa: 4).",
+      "kode_unik": "LOG-362249",
+      "created_at": "2026-10-28T03:15:30.02508+00:00"
+    },
+    {
+      "id": 95,
+      "kode_peminjaman": "PINJAM-202610-0011",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Penyerahan Buku (Serah Terima)",
+      "tanggal": "2026-10-28",
+      "jam": "03:17:36",
+      "keterangan": "Guru menyerahkan fisik buku \"dao de jing\" kepada vania. Status aktif DIPINJAM s/d 2026-11-04.",
+      "kode_unik": "LOG-853002",
+      "created_at": "2026-10-28T03:17:36.322485+00:00"
+    },
+    {
+      "id": 96,
+      "kode_peminjaman": "-",
+      "nama_siswa": "alvaro",
+      "nama_buku": "-",
+      "aktivitas": "Registrasi Siswa",
+      "tanggal": "2026-12-15",
+      "jam": "09:39:12",
+      "keterangan": "Mendaftarkan siswa baru \"alvaro\" (STD-2026-009) kelas Kelas XI.",
+      "kode_unik": "LOG-314179",
+      "created_at": "2026-12-15T02:39:12.281+00:00"
+    },
+    {
+      "id": 97,
+      "kode_peminjaman": "PINJAM-202610-0011",
+      "nama_siswa": "vania",
+      "nama_buku": "dao de jing",
+      "aktivitas": "Verifikasi Pengembalian Buku",
+      "tanggal": "2026-12-15",
+      "jam": "09:57:53",
+      "keterangan": "Guru memverifikasi dan menerima kembali buku \"dao de jing\" dari vania. Denda keterlambatan: Rp 41.000",
+      "kode_unik": "LOG-484168",
+      "created_at": "2026-12-15T02:57:54.008+00:00"
     }
   ]
 }

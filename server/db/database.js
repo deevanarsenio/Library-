@@ -91,21 +91,32 @@ class Database {
     let changed = false;
 
     this.data.borrowings.forEach((b) => {
-      if (b.status === 'DIPINJAM') {
+      if ((b.status === 'DIPINJAM' || b.status === 'TERLAMBAT') && !b.tanggal_kembali) {
         if (b.tanggal_jatuh_tempo < today) {
-          b.status = 'TERLAMBAT';
           const diffDays = Math.ceil(
             (new Date(today) - new Date(b.tanggal_jatuh_tempo)) / (1000 * 60 * 60 * 24)
           );
-          b.denda = Math.max(0, diffDays * 1000); // Rp 1.000 / day
-          changed = true;
+          const newDenda = Math.max(0, diffDays * 1000); // Rp 1.000 / day
+          if (b.status !== 'TERLAMBAT' || Number(b.denda) !== newDenda) {
+            b.status = 'TERLAMBAT';
+            b.denda = newDenda;
+            b.updated_at = new Date().toISOString();
+            changed = true;
+            supabaseSync.syncBorrowing(b, 'upsert');
+          }
         }
       } else if (b.status === 'TERLAMBAT' && b.tanggal_kembali) {
         // Returned while late
         const diffDays = Math.ceil(
           (new Date(b.tanggal_kembali) - new Date(b.tanggal_jatuh_tempo)) / (1000 * 60 * 60 * 24)
         );
-        b.denda = Math.max(0, diffDays * 1000);
+        const newDenda = Math.max(0, diffDays * 1000);
+        if (Number(b.denda) !== newDenda) {
+          b.denda = newDenda;
+          b.updated_at = new Date().toISOString();
+          changed = true;
+          supabaseSync.syncBorrowing(b, 'upsert');
+        }
       }
     });
 
